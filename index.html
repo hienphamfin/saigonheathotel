@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Discover Saigon Heat Hotel, with two distinct locations in Ho Chi Minh City."
+    />
+    <meta name="theme-color" content="#f7f3eb" />
+    <title>Saigon Heat Hotel — A place to land in Saigon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+    <noscript><style>#intro { display: none !important; }</style></noscript>
+  </head>
+  <body class="intro-open">
+    <div class="intro-screen" id="intro" aria-label="Saigon Heat Hotel">
+      <button class="intro-skip" id="skip-intro" type="button">Skip intro <span>↗</span></button>
+      <button class="intro-center" id="enter-site" type="button" aria-label="Enter Saigon Heat Hotel">
+        <img class="intro-mascot" src="public/assets/mascot.svg" alt="" />
+        <span class="intro-name">SAIGON HEAT HOTEL</span>
+        <span class="intro-tagline">Find your own heat in the city.</span>
+      </button>
+    </div>
+
+    <header class="site-header">
+      <a class="wordmark" href="#home" aria-label="Saigon Heat Hotel home">
+        <img src="public/assets/saigon-heat-hotel-logo.webp" alt="" width="180" height="58" />
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#locations">Locations</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="header-cta" href="#contact">Get in touch <span>↗</span></a>
+      <button
+        class="mobile-menu-toggle"
+        id="mobile-menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+      >
+        <span></span><span></span>
+      </button>
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+        <a href="#locations">Locations <span>01</span></a>
+        <a href="#rooms">Rooms <span>02</span></a>
+        <a href="#gallery">Gallery <span>03</span></a>
+        <a href="#contact">Contact <span>04</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-slides" id="hero-slides" aria-label="Sai Gon Heat Hotel photographs">
+          <button class="hero-image is-active" type="button" data-gallery-static data-caption="Flowers and the Sai Gon Heat Hotel room mark" aria-label="Open the Sai Gon Heat Hotel flower arrangement photograph" aria-hidden="false">
+            <img src="public/assets/gallery-detail.jpg" alt="Peach flowers in a vase beside a Sai Gon Heat Hotel plaque" width="1800" height="1201" fetchpriority="high" />
+          </button>
+          <button class="hero-image" type="button" data-gallery-static data-caption="A light-filled hotel room" aria-label="Open a larger photograph of a hotel room" aria-hidden="true" tabindex="-1">
+            <img src="public/assets/hero-room.jpg" alt="A spacious room with a wood bed, window-side desk, and lounge seating" width="1800" height="1201" />
+          </button>
+          <button class="hero-image" type="button" data-gallery-static data-caption="Sai Gon Heat Hotel 2" aria-label="Open a larger photograph of Sai Gon Heat Hotel 2" aria-hidden="true" tabindex="-1">
+            <img src="public/assets/branch-sghh-2-exterior.jpg" alt="An elevated view of the Sai Gon Heat Hotel 2 building" width="1600" height="1134" />
+          </button>
+        </div>
+        <div class="hero-copy">
+          <p class="hero-kicker">SAI GON HEAT HOTEL</p>
+          <h1 id="hero-title">A little space<br /><em>to feel at home.</em></h1>
+          <a class="hero-link" href="#locations">Explore the hotel <span>↓</span></a>
+        </div>
+      </section>
+
+      <section class="branch-experience" id="locations" data-reveal>
+        <div class="branch-tabs" role="tablist" aria-label="Choose a Sai Gon Heat Hotel location">
+          <button id="tab-sghh1" type="button" role="tab" aria-controls="branch-panel" aria-selected="true" data-branch-tab="sghh1">
+            <span class="branch-tab-number" aria-hidden="true">1</span>
+            <span class="branch-tab-label">Sai Gon Heat Hotel 1</span>
+          </button>
+          <button id="tab-sghh2" type="button" role="tab" aria-controls="branch-panel" aria-selected="false" data-branch-tab="sghh2" tabindex="-1">
+            <span class="branch-tab-number" aria-hidden="true">2</span>
+            <span class="branch-tab-label">Sai Gon Heat Hotel 2</span>
+          </button>
+        </div>
+
+        <article class="branch-feature" id="branch-panel" role="tabpanel" aria-labelledby="tab-sghh1">
+          <div class="branch-art">
+            <figure class="branch-photo">
+              <img id="branch-image" src="public/assets/branch-sghh-1-2026.jpg" alt="Blue-glass facade of Sai Gon Heat Hotel 1 in An Khánh" width="720" height="932" loading="lazy" />
+            </figure>
+            <figure class="branch-detail-photo">
+              <img id="branch-detail-image" src="public/assets/room-sghh1-vip-2.jpg" alt="A bright Sai Gon Heat Hotel 1 room with a window-side desk" width="1800" height="1201" loading="lazy" />
+              <span>Inside the hotel</span>
+            </figure>
+          </div>
+          <div class="branch-summary">
+            <h2 id="branch-name">Sai Gon Heat Hotel 1</h2>
+            <div class="branch-contact-details">
+              <a class="branch-contact-link branch-zalo-link" id="branch-zalo" href="https://zalo.me/0981223657" target="_blank" rel="noopener noreferrer" aria-label="Contact Sai Gon Heat Hotel 1 on Zalo at +84 981 223 657">
+                <span class="branch-contact-icon"><img src="public/assets/zalo.svg" alt="" width="28" height="28" /></span>
+                <span class="branch-contact-copy"><span class="branch-contact-label">Zalo</span><strong id="branch-zalo-phone">+84 981 223 657</strong></span>
+              </a>
+              <a class="branch-contact-link branch-map-link" id="branch-map" href="https://maps.app.goo.gl/ZZGDniFR2HHVN7sf6" target="_blank" rel="noopener noreferrer" aria-label="Directions to Sai Gon Heat Hotel 1: 65–67 Đường số 19, Khu phố 3, Phường An Khánh, Thành phố Hồ Chí Minh, Việt Nam">
+                <span class="branch-contact-icon"><img src="public/assets/google-maps.svg" alt="" width="28" height="28" /></span>
+                <span class="branch-contact-copy"><span class="branch-contact-label">Google Maps</span><address id="branch-address">65–67 Đường số 19, Khu phố 3, Phường An Khánh, Thành phố Hồ Chí Minh, Việt Nam</address></span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <div class="room-discovery" id="rooms">
+          <div class="room-discovery-heading">
+            <h3>Find your room</h3>
+          </div>
+          <p class="room-source-note">Overnight prices follow the supplied rate sheets; room-to-branch matching is inferred because the sheets do not label branches.</p>
+          <div class="room-visual">
+            <div class="room-orbit-clip">
+              <div class="room-arc" id="room-arc" role="group" aria-label="Room categories at Sai Gon Heat Hotel 1">
+              </div>
+            </div>
+            <div class="room-controls">
+              <button id="room-previous" type="button" aria-label="Previous room">←</button>
+              <span id="room-count" class="sr-only" aria-live="polite">Room 1 of 4</span>
+              <button id="room-next" type="button" aria-label="Next room">→</button>
+            </div>
+            <aside class="room-detail" aria-live="polite">
+              <div class="room-detail-copy">
+                <p class="room-branch-name" id="room-branch-name">Sai Gon Heat Hotel 1</p>
+                <h4 id="room-name">VIP</h4>
+                <p id="room-description">A spacious room with a lounge area and broad windows.</p>
+              </div>
+              <div class="room-detail-actions">
+                <div class="room-price">
+                  <span id="room-price-label">Overnight · after 22:00</span>
+                  <strong id="room-price-primary">₫920,000</strong>
+                </div>
+                <button class="room-booking-button" id="room-booking-button" type="button" data-booking-trigger>Ask about this room <span>↗</span></button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery-section" id="gallery" data-reveal>
+        <div class="gallery-heading">
+          <h2>A room to<br /><em>unwind.</em></h2>
+        </div>
+        <div class="gallery-grid">
+          <button
+            class="gallery-photo image-button gallery-photo-main"
+            type="button"
+            data-gallery-static
+            data-caption="A bright room with a wood bed and window-side seating"
+            aria-label="Open a larger photograph of a hotel room"
+          >
+            <img src="public/assets/gallery-lounge.jpg" alt="A bright room with a wood bed, window-side desk, and lounge seating" width="1800" height="1201" loading="lazy" />
+            <span>A light-filled room <b>↗</b></span>
+          </button>
+          <button
+            class="gallery-photo image-button gallery-photo-window"
+            type="button"
+            data-gallery-static
+            data-caption="A window-side lounge at Sai Gon Heat Hotel"
+            aria-label="Open a larger photograph of the window-side lounge"
+          >
+            <img src="public/assets/gallery-window.jpg" alt="A window-side lounge with a view over the city" width="1800" height="1201" loading="lazy" />
+            <span>By the window <b>↗</b></span>
+          </button>
+          <button
+            class="gallery-photo image-button gallery-photo-exterior"
+            type="button"
+            data-gallery-static
+            data-caption="Sai Gon Heat Hotel 1 in the city"
+            aria-label="Open a larger photograph of Sai Gon Heat Hotel 1's exterior"
+          >
+            <img src="public/assets/branch-sghh-1-exterior.jpg" alt="Sai Gon Heat Hotel 1's lit exterior above the surrounding city" width="1800" height="1201" loading="lazy" />
+            <span><span class="gallery-caption-copy">The Heart of the City</span><b>↗</b></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact" data-reveal>
+        <div class="contact-heading">
+          <h2>Come Find Us!<br /><em lang="vi">Say Xin Chào!</em></h2>
+          <p>Two locations in Ho Chi Minh City. We can’t wait to welcome you.</p>
+        </div>
+        <nav class="contact-social" aria-label="Shared hotel social and booking links">
+          <div class="social-links">
+            <a class="social-link" href="https://www.facebook.com/profile.php?id=61565578004939" target="_blank" rel="noopener noreferrer" aria-label="Open Sai Gon Heat Hotel's shared Facebook page">
+              <span class="social-logo-stage"><img class="social-logo" src="public/assets/facebook.svg" alt="" width="36" height="36" /></span>
+              <span class="social-link-label">Facebook</span>
+              <span class="social-link-url">https://www.facebook.com/profile.php?id=61565578004939</span>
+            </a>
+            <a class="social-link" href="https://www.instagram.com/saigonheat.hotel" target="_blank" rel="noopener noreferrer" aria-label="Open Instagram @saigonheat.hotel">
+              <span class="social-logo-stage"><img class="social-logo" src="public/assets/instagram.svg" alt="" width="36" height="36" /></span>
+              <span class="social-link-label">@saigonheat.hotel</span>
+              <span class="social-link-url">https://www.instagram.com/saigonheat.hotel</span>
+            </a>
+            <a class="social-link" href="https://www.booking.com/Share-rE5frC" target="_blank" rel="noopener noreferrer" aria-label="Open Sai Gon Heat Hotel on Booking.com: https://www.booking.com/Share-rE5frC">
+              <span class="social-logo-stage"><img class="social-logo" src="public/assets/bookingdotcom.svg" alt="" width="36" height="36" /></span>
+              <span class="social-link-label">Booking.com</span>
+              <span class="social-link-url">https://www.booking.com/Share-rE5frC</span>
+            </a>
+            <a class="social-link" href="https://www.agoda.com/sl/R96cnwCY9Fr" target="_blank" rel="noopener noreferrer" aria-label="Open Sai Gon Heat Hotel on Agoda: https://www.agoda.com/sl/R96cnwCY9Fr">
+              <span class="social-logo-stage"><img class="social-logo social-logo-agoda" src="public/assets/agoda-logo.png" alt="" width="89" height="37" /></span>
+              <span class="social-link-label">Agoda</span>
+              <span class="social-link-url">https://www.agoda.com/sl/R96cnwCY9Fr</span>
+            </a>
+          </div>
+        </nav>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark" href="#home" aria-label="Saigon Heat Hotel home">
+        <img src="public/assets/saigon-heat-hotel-logo.webp" alt="" width="180" height="58" />
+      </a>
+    </footer>
+
+    <div class="mascot-widget" id="mascot-widget" data-open="false">
+      <button
+        class="mascot-companion"
+        id="mascot-companion"
+        type="button"
+        data-mood="happy"
+        aria-label="Open booking contacts"
+        aria-controls="mascot-menu"
+        aria-expanded="false"
+      >
+        <svg class="mascot-art" viewBox="0 0 415 399" role="img" aria-label="Saigon Heat Hotel flame mascot">
+          <ellipse class="mascot-shadow" cx="198.5" cy="374" rx="105" ry="20" />
+          <g class="mascot-tipper">
+            <g class="mascot-bob">
+              <path class="mascot-arm mascot-arm-left" d="M54 239 C31 229 19 236 16 255" />
+              <path class="mascot-arm mascot-arm-right" d="M355 239 C378 229 390 236 393 255" />
+              <path
+                class="mascot-flame"
+                d="M190.057 355.457C104.257 355.457 44.8572 301.714 44.8572 224.4C44.8572 180.086 63.7143 146.143 97.6572 113.143C95.7715 137.657 101.429 157.457 112.743 171.6C108.029 105.6 139.143 49.9714 197.6 14.1429C173.086 53.7429 168.371 92.4 184.4 122.571C187.229 69.7714 213.629 27.3429 263.6 0C241.914 36.7714 238.143 73.5429 254.171 101.829C263.6 118.8 279.629 128.229 298.486 129.171C316.4 130.114 334.314 123.514 350.343 106.543C352.229 152.743 340.914 186.686 317.343 209.314C329.6 207.429 342.8 200.829 355.057 190.457C356 201.771 356 212.143 356 222.514C356 301.714 294.714 355.457 208.914 355.457H190.057Z"
+              />
+              <g class="mascot-expression expression-happy">
+                <path d="M137 181 Q151 169 165 179" />
+                <path d="M219 179 Q233 169 247 181" />
+                <ellipse class="mascot-eye" cx="152" cy="200" rx="11" ry="16" />
+                <ellipse class="mascot-eye" cx="232" cy="200" rx="11" ry="16" />
+                <circle class="mascot-eye-glint" cx="149" cy="194" r="3.5" />
+                <circle class="mascot-eye-glint" cx="229" cy="194" r="3.5" />
+                <circle class="mascot-cheek" cx="125" cy="224" r="9" />
+                <circle class="mascot-cheek" cx="259" cy="224" r="9" />
+                <path class="mouth-fill" d="M151 230 C164 267 218 267 233 230 C219 245 166 245 151 230Z" />
+                <path class="mascot-tongue" d="M177 249 C185 259 200 259 208 249 C199 253 185 253 177 249Z" />
+              </g>
+              <g class="mascot-expression expression-excited">
+                <ellipse class="mascot-eye" cx="152" cy="199" rx="12" ry="17" />
+                <ellipse class="mascot-eye" cx="232" cy="199" rx="12" ry="17" />
+                <circle class="mascot-eye-glint" cx="149" cy="193" r="4" />
+                <circle class="mascot-eye-glint" cx="229" cy="193" r="4" />
+                <circle class="mascot-cheek" cx="125" cy="224" r="9" />
+                <circle class="mascot-cheek" cx="259" cy="224" r="9" />
+                <ellipse class="mouth-fill" cx="192" cy="239" rx="20" ry="25" />
+                <path class="mascot-tongue" d="M179 251 Q192 244 205 251 Q200 261 192 261 Q183 261 179 251Z" />
+              </g>
+              <g class="mascot-expression expression-curious">
+                <ellipse class="mascot-eye" cx="152" cy="202" rx="10" ry="15" />
+                <path d="M218 204 C225 196 237 196 244 204" />
+                <circle class="mascot-cheek" cx="125" cy="224" r="8" />
+                <path d="M166 233 C176 251 207 251 217 233" />
+              </g>
+              <g class="mascot-expression expression-sleepy">
+                <path d="M140 202 C147 210 157 210 164 202" />
+                <path d="M220 202 C227 210 237 210 244 202" />
+                <path d="M177 240 C185 244 197 244 205 240" />
+              </g>
+              <g class="mascot-expression expression-welcoming">
+                <ellipse class="mascot-eye" cx="152" cy="200" rx="11" ry="16" />
+                <ellipse class="mascot-eye" cx="232" cy="200" rx="11" ry="16" />
+                <circle class="mascot-eye-glint" cx="149" cy="194" r="3.5" />
+                <circle class="mascot-eye-glint" cx="229" cy="194" r="3.5" />
+                <circle class="mascot-cheek" cx="125" cy="224" r="9" />
+                <circle class="mascot-cheek" cx="259" cy="224" r="9" />
+                <path class="mouth-fill" d="M151 230 C164 267 218 267 233 230 C219 245 166 245 151 230Z" />
+                <path class="mascot-tongue" d="M177 249 C185 259 200 259 208 249 C199 253 185 253 177 249Z" />
+              </g>
+              <g class="mascot-expression expression-playful">
+                <ellipse class="mascot-eye" cx="152" cy="200" rx="11" ry="16" />
+                <circle class="mascot-eye-glint" cx="149" cy="194" r="3.5" />
+                <path d="M220 202 C227 210 237 210 244 202" />
+                <circle class="mascot-cheek" cx="125" cy="224" r="9" />
+                <circle class="mascot-cheek" cx="259" cy="224" r="9" />
+                <path class="mouth-fill" d="M151 230 C164 267 218 267 233 230 C219 245 166 245 151 230Z" />
+                <path class="mascot-tongue" d="M177 249 C185 259 200 259 208 249 C199 253 185 253 177 249Z" />
+              </g>
+            </g>
+          </g>
+        </svg>
+      </button>
+      <div class="mascot-menu" id="mascot-menu" role="group" aria-labelledby="mascot-menu-heading" aria-hidden="true">
+        <p id="mascot-menu-heading">Let’s book your stay!</p>
+        <a id="mascot-zalo-link" href="https://zalo.me/0981223657" target="_blank" rel="noopener noreferrer" aria-label="Contact Sai Gon Heat Hotel 1 on Zalo">
+          <img src="public/assets/zalo.svg" alt="" width="26" height="26" /><span>Contact via Zalo</span><span class="mascot-option-arrow">↗</span>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61565578004939" target="_blank" rel="noopener noreferrer" aria-label="Message Sai Gon Heat Hotel on Facebook">
+          <img src="public/assets/facebook.svg" alt="" width="26" height="26" /><span>Facebook Messenger<small>Open our hotel page to message us</small></span><span class="mascot-option-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <dialog class="lightbox" id="gallery-dialog" aria-label="Saigon Heat Hotel photo gallery">
+      <div class="lightbox-header">
+        <p id="gallery-caption"></p>
+        <span id="gallery-counter" aria-live="polite"></span>
+        <button class="lightbox-close" id="gallery-close" type="button" aria-label="Close gallery">×</button>
+      </div>
+      <div class="lightbox-stage">
+        <button class="lightbox-arrow" id="gallery-prev" type="button" aria-label="Previous photograph">←</button>
+        <img id="gallery-image" alt="" />
+        <button class="lightbox-arrow" id="gallery-next" type="button" aria-label="Next photograph">→</button>
+      </div>
+    </dialog>
+  </body>
+</html>
