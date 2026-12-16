@@ -29,6 +29,8 @@
       </button>
     </div>
 
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-value"></span></div>
+
     <header class="site-header">
       <a class="wordmark" href="#home" aria-label="Saigon Heat Hotel home">
         <img src="public/assets/saigon-heat-hotel-logo.webp" alt="" width="180" height="58" />
@@ -59,7 +61,7 @@
     </header>
 
     <main>
-      <section class="hero" id="home" aria-labelledby="hero-title">
+      <section class="hero" id="home" aria-labelledby="hero-title" data-reveal>
         <div class="hero-slides" id="hero-slides" aria-label="Sai Gon Heat Hotel photographs">
           <button class="hero-image is-active" type="button" data-gallery-static data-caption="Flowers and the Sai Gon Heat Hotel room mark" aria-label="Open the Sai Gon Heat Hotel flower arrangement photograph" aria-hidden="false">
             <img src="public/assets/gallery-detail.jpg" alt="Peach flowers in a vase beside a Sai Gon Heat Hotel plaque" width="1800" height="1201" fetchpriority="high" />
@@ -72,9 +74,8 @@
           </button>
         </div>
         <div class="hero-copy">
-          <p class="hero-kicker">SAI GON HEAT HOTEL</p>
-          <h1 id="hero-title">A little space<br /><em>to feel at home.</em></h1>
-          <a class="hero-link" href="#locations">Explore the hotel <span>↓</span></a>
+          <p class="hero-greeting" lang="vi">Xin Chào!</p>
+          <h1 id="hero-title"><span class="heading-line">A little space</span><br /><em class="heading-line heading-line--accent">to feel at home.</em></h1>
         </div>
       </section>
 
@@ -102,15 +103,21 @@
           </div>
           <div class="branch-summary">
             <h2 id="branch-name">Sai Gon Heat Hotel 1</h2>
-            <div class="branch-contact-details">
-              <a class="branch-contact-link branch-zalo-link" id="branch-zalo" href="https://zalo.me/0981223657" target="_blank" rel="noopener noreferrer" aria-label="Contact Sai Gon Heat Hotel 1 on Zalo at +84 981 223 657">
-                <span class="branch-contact-icon"><img src="public/assets/zalo.svg" alt="" width="28" height="28" /></span>
-                <span class="branch-contact-copy"><span class="branch-contact-label">Zalo</span><strong id="branch-zalo-phone">+84 981 223 657</strong></span>
-              </a>
-              <a class="branch-contact-link branch-map-link" id="branch-map" href="https://maps.app.goo.gl/ZZGDniFR2HHVN7sf6" target="_blank" rel="noopener noreferrer" aria-label="Directions to Sai Gon Heat Hotel 1: 65–67 Đường số 19, Khu phố 3, Phường An Khánh, Thành phố Hồ Chí Minh, Việt Nam">
-                <span class="branch-contact-icon"><img src="public/assets/google-maps.svg" alt="" width="28" height="28" /></span>
+            <div class="branch-contact-details" aria-label="Branch address and contact information">
+              <a class="branch-contact-link branch-map-link" id="branch-map-link" href="https://maps.app.goo.gl/ZZGDniFR2HHVN7sf6" target="_blank" rel="noopener noreferrer" aria-label="Google Maps directions to Sai Gon Heat Hotel 1">
+                <span class="brand-icon-circle branch-contact-icon"><img src="public/assets/google-maps-logo.webp" alt="" width="26" height="26" /></span>
                 <span class="branch-contact-copy"><span class="branch-contact-label">Google Maps</span><address id="branch-address">65–67 Đường số 19, Khu phố 3, Phường An Khánh, Thành phố Hồ Chí Minh, Việt Nam</address></span>
               </a>
+              <div class="branch-phone-contact">
+                <a class="brand-icon-link branch-zalo-icon" id="branch-zalo-link" href="https://zalo.me/0981223657" target="_blank" rel="noopener noreferrer" aria-label="Open Sai Gon Heat Hotel 1 on Zalo">
+                  <span class="brand-icon-circle branch-contact-icon"><img src="public/assets/zalo.svg" alt="" width="26" height="26" /></span>
+                </a>
+                <div class="branch-contact-copy">
+                  <span class="branch-contact-label">Phone / Zalo</span>
+                  <a class="branch-phone-number" id="branch-call-link" href="tel:+84981223657" aria-label="Call Sai Gon Heat Hotel 1 at +84 981 223 657"><strong id="branch-phone">+84 981 223 657</strong></a>
+                </div>
+              </div>
+              <a class="branch-directions" id="branch-directions" href="https://maps.app.goo.gl/ZZGDniFR2HHVN7sf6" target="_blank" rel="noopener noreferrer" aria-label="Get directions to Sai Gon Heat Hotel 1">Get directions <span>↗</span></a>
             </div>
           </div>
         </article>
@@ -119,7 +126,6 @@
           <div class="room-discovery-heading">
             <h3>Find your room</h3>
           </div>
-          <p class="room-source-note">Overnight prices follow the supplied rate sheets; room-to-branch matching is inferred because the sheets do not label branches.</p>
           <div class="room-visual">
             <div class="room-orbit-clip">
               <div class="room-arc" id="room-arc" role="group" aria-label="Room categories at Sai Gon Heat Hotel 1">
@@ -150,7 +156,7 @@
 
       <section class="gallery-section" id="gallery" data-reveal>
         <div class="gallery-heading">
-          <h2>A room to<br /><em>unwind.</em></h2>
+          <h2><span class="heading-line">A room to</span><br /><em class="heading-line heading-line--accent">unwind.</em></h2>
         </div>
         <div class="gallery-grid">
           <button
@@ -181,37 +187,61 @@
             aria-label="Open a larger photograph of Sai Gon Heat Hotel 1's exterior"
           >
             <img src="public/assets/branch-sghh-1-exterior.jpg" alt="Sai Gon Heat Hotel 1's lit exterior above the surrounding city" width="1800" height="1201" loading="lazy" />
-            <span><span class="gallery-caption-copy">The Heart of the City</span><b>↗</b></span>
+            <span class="gallery-caption gallery-caption--safe"><span class="gallery-caption-copy">The Heart of the City</span><b>↗</b></span>
           </button>
         </div>
       </section>
 
       <section class="contact-section" id="contact" data-reveal>
         <div class="contact-heading">
-          <h2>Come Find Us!<br /><em lang="vi">Say Xin Chào!</em></h2>
+          <h2><span class="heading-line">Come Find Us!</span><br /><em class="heading-line heading-line--accent" lang="vi">Xin Chào!</em></h2>
           <p>Two locations in Ho Chi Minh City. We can’t wait to welcome you.</p>
+        </div>
+        <div class="contact-branches" aria-label="Hotel branch locations and contact details">
+          <article class="contact-branch">
+            <div class="contact-branch-heading">
+              <h3>Sai Gon Heat Hotel 1</h3>
+            </div>
+            <a class="contact-branch-link" href="https://maps.app.goo.gl/ZZGDniFR2HHVN7sf6" target="_blank" rel="noopener noreferrer" aria-label="Google Maps directions to Sai Gon Heat Hotel 1: 65–67 Đường số 19, Khu phố 3, Phường An Khánh, Thành phố Hồ Chí Minh, Việt Nam">
+              <span class="brand-icon-circle"><img src="public/assets/google-maps-logo.webp" alt="" width="26" height="26" /></span>
+              <span><span class="contact-channel-label">Google Maps</span><address>65–67 Đường số 19, Khu phố 3, Phường An Khánh, Thành phố Hồ Chí Minh, Việt Nam</address></span>
+            </a>
+            <div class="contact-branch-phone">
+              <a class="brand-icon-link contact-zalo-icon" href="https://zalo.me/0981223657" target="_blank" rel="noopener noreferrer" aria-label="Open Sai Gon Heat Hotel 1 on Zalo"><span class="brand-icon-circle"><img src="public/assets/zalo.svg" alt="" width="26" height="26" /></span></a>
+              <span><span class="contact-channel-label">Phone / Zalo</span><a class="contact-phone-number" href="tel:+84981223657" aria-label="Call Sai Gon Heat Hotel 1 at +84 981 223 657"><strong>+84 981 223 657</strong></a></span>
+            </div>
+          </article>
+          <article class="contact-branch">
+            <div class="contact-branch-heading">
+              <h3>Sai Gon Heat Hotel 2</h3>
+            </div>
+            <a class="contact-branch-link" href="https://maps.app.goo.gl/UdBe2VYKHbRbHNLSA" target="_blank" rel="noopener noreferrer" aria-label="Google Maps directions to Sai Gon Heat Hotel 2: 63/15 Đường số 19, An Khánh, Thành phố Hồ Chí Minh 71109, Việt Nam">
+              <span class="brand-icon-circle"><img src="public/assets/google-maps-logo.webp" alt="" width="26" height="26" /></span>
+              <span><span class="contact-channel-label">Google Maps</span><address>63/15 Đường số 19, An Khánh, Thành phố Hồ Chí Minh 71109, Việt Nam</address></span>
+            </a>
+            <div class="contact-branch-phone">
+              <a class="brand-icon-link contact-zalo-icon" href="https://zalo.me/0976213657" target="_blank" rel="noopener noreferrer" aria-label="Open Sai Gon Heat Hotel 2 on Zalo"><span class="brand-icon-circle"><img src="public/assets/zalo.svg" alt="" width="26" height="26" /></span></a>
+              <span><span class="contact-channel-label">Phone / Zalo</span><a class="contact-phone-number" href="tel:+84976213657" aria-label="Call Sai Gon Heat Hotel 2 at +84 976 213 657"><strong>+84 976 213 657</strong></a></span>
+            </div>
+          </article>
         </div>
         <nav class="contact-social" aria-label="Shared hotel social and booking links">
           <div class="social-links">
             <a class="social-link" href="https://www.facebook.com/profile.php?id=61565578004939" target="_blank" rel="noopener noreferrer" aria-label="Open Sai Gon Heat Hotel's shared Facebook page">
               <span class="social-logo-stage"><img class="social-logo" src="public/assets/facebook.svg" alt="" width="36" height="36" /></span>
               <span class="social-link-label">Facebook</span>
-              <span class="social-link-url">https://www.facebook.com/profile.php?id=61565578004939</span>
             </a>
             <a class="social-link" href="https://www.instagram.com/saigonheat.hotel" target="_blank" rel="noopener noreferrer" aria-label="Open Instagram @saigonheat.hotel">
               <span class="social-logo-stage"><img class="social-logo" src="public/assets/instagram.svg" alt="" width="36" height="36" /></span>
               <span class="social-link-label">@saigonheat.hotel</span>
-              <span class="social-link-url">https://www.instagram.com/saigonheat.hotel</span>
             </a>
-            <a class="social-link" href="https://www.booking.com/Share-rE5frC" target="_blank" rel="noopener noreferrer" aria-label="Open Sai Gon Heat Hotel on Booking.com: https://www.booking.com/Share-rE5frC">
+            <a class="social-link" href="https://www.booking.com/Share-rE5frC" target="_blank" rel="noopener noreferrer" aria-label="Open Sai Gon Heat Hotel on Booking.com">
               <span class="social-logo-stage"><img class="social-logo" src="public/assets/bookingdotcom.svg" alt="" width="36" height="36" /></span>
               <span class="social-link-label">Booking.com</span>
-              <span class="social-link-url">https://www.booking.com/Share-rE5frC</span>
             </a>
-            <a class="social-link" href="https://www.agoda.com/sl/R96cnwCY9Fr" target="_blank" rel="noopener noreferrer" aria-label="Open Sai Gon Heat Hotel on Agoda: https://www.agoda.com/sl/R96cnwCY9Fr">
+            <a class="social-link" href="https://www.agoda.com/sl/R96cnwCY9Fr" target="_blank" rel="noopener noreferrer" aria-label="Open Sai Gon Heat Hotel on Agoda">
               <span class="social-logo-stage"><img class="social-logo social-logo-agoda" src="public/assets/agoda-logo.png" alt="" width="89" height="37" /></span>
               <span class="social-link-label">Agoda</span>
-              <span class="social-link-url">https://www.agoda.com/sl/R96cnwCY9Fr</span>
             </a>
           </div>
         </nav>
@@ -224,7 +254,7 @@
       </a>
     </footer>
 
-    <div class="mascot-widget" id="mascot-widget" data-open="false">
+    <div class="mascot-widget is-hero-hidden" id="mascot-widget" data-open="false" data-section="home">
       <button
         class="mascot-companion"
         id="mascot-companion"
@@ -245,8 +275,6 @@
                 d="M190.057 355.457C104.257 355.457 44.8572 301.714 44.8572 224.4C44.8572 180.086 63.7143 146.143 97.6572 113.143C95.7715 137.657 101.429 157.457 112.743 171.6C108.029 105.6 139.143 49.9714 197.6 14.1429C173.086 53.7429 168.371 92.4 184.4 122.571C187.229 69.7714 213.629 27.3429 263.6 0C241.914 36.7714 238.143 73.5429 254.171 101.829C263.6 118.8 279.629 128.229 298.486 129.171C316.4 130.114 334.314 123.514 350.343 106.543C352.229 152.743 340.914 186.686 317.343 209.314C329.6 207.429 342.8 200.829 355.057 190.457C356 201.771 356 212.143 356 222.514C356 301.714 294.714 355.457 208.914 355.457H190.057Z"
               />
               <g class="mascot-expression expression-happy">
-                <path d="M137 181 Q151 169 165 179" />
-                <path d="M219 179 Q233 169 247 181" />
                 <ellipse class="mascot-eye" cx="152" cy="200" rx="11" ry="16" />
                 <ellipse class="mascot-eye" cx="232" cy="200" rx="11" ry="16" />
                 <circle class="mascot-eye-glint" cx="149" cy="194" r="3.5" />

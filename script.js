@@ -7,6 +7,7 @@ const branches = {
     name: "Sai Gon Heat Hotel 1",
     address: "65–67 Đường số 19, Khu phố 3, Phường An Khánh, Thành phố Hồ Chí Minh, Việt Nam",
     map: "https://maps.app.goo.gl/ZZGDniFR2HHVN7sf6",
+    phoneHref: "tel:+84981223657",
     zalo: "https://zalo.me/0981223657",
     zaloPhoneDisplay: "+84 981 223 657",
     propertyPhoto: photo("branch-sghh-1-2026.jpg", "The blue-glass facade of Sai Gon Heat Hotel 1"),
@@ -53,6 +54,7 @@ const branches = {
     name: "Sai Gon Heat Hotel 2",
     address: "63/15 Đường số 19, An Khánh, Thành phố Hồ Chí Minh 71109, Việt Nam",
     map: "https://maps.app.goo.gl/UdBe2VYKHbRbHNLSA",
+    phoneHref: "tel:+84976213657",
     zalo: "https://zalo.me/0976213657",
     zaloPhoneDisplay: "+84 976 213 657",
     propertyPhoto: photo("branch-sghh-2-exterior.jpg", "An elevated view of Sai Gon Heat Hotel 2"),
@@ -124,6 +126,7 @@ const branches = {
   },
 };
 
+/* INTRO ANIMATION - do not remove */
 const intro = document.querySelector("#intro");
 const skipIntro = document.querySelector("#skip-intro");
 const enterSite = document.querySelector("#enter-site");
@@ -132,10 +135,12 @@ const mobileMenuToggle = document.querySelector("#mobile-menu-toggle");
 const mobileMenu = document.querySelector("#mobile-menu");
 const branchPanel = document.querySelector("#branch-panel");
 const branchName = document.querySelector("#branch-name");
+const branchMapLink = document.querySelector("#branch-map-link");
 const branchAddress = document.querySelector("#branch-address");
-const branchMap = document.querySelector("#branch-map");
-const branchZalo = document.querySelector("#branch-zalo");
-const branchZaloPhone = document.querySelector("#branch-zalo-phone");
+const branchPhone = document.querySelector("#branch-phone");
+const branchCallLink = document.querySelector("#branch-call-link");
+const branchZaloLink = document.querySelector("#branch-zalo-link");
+const branchDirectionsLink = document.querySelector("#branch-directions");
 const branchImage = document.querySelector("#branch-image");
 const branchDetailImage = document.querySelector("#branch-detail-image");
 const roomBookingButton = document.querySelector("#room-booking-button");
@@ -157,10 +162,12 @@ const mascot = document.querySelector("#mascot-companion");
 const mascotWidget = document.querySelector("#mascot-widget");
 const mascotMenu = document.querySelector("#mascot-menu");
 const mascotZaloLink = document.querySelector("#mascot-zalo-link");
+const scrollProgressValue = document.querySelector("#scroll-progress-value");
 
 let introTimer;
 let introRemovalTimer;
 let introIsLeaving = false;
+let revealHeroAfterIntro = () => {};
 let heroSlideIndex = 0;
 let heroSlideTimer;
 let selectedBranchId = "sghh1";
@@ -170,9 +177,10 @@ let roomWheelTimer;
 let suppressRoomClick = false;
 let currentGallery = [];
 let currentImageIndex = 0;
+let galleryTouchStart = null;
 let idleMoodTimer;
 let idleMoodIndex = 0;
-let galleryTouchStart = null;
+let scrollUpdateFrame = 0;
 let mascotMenuCloseTimer;
 let mascotMenuFocusTimer;
 
@@ -187,12 +195,15 @@ function dismissIntro() {
     intro.hidden = true;
     intro.classList.remove("is-leaving");
     introIsLeaving = false;
+    revealHeroAfterIntro();
   }, reducedMotion ? 0 : 550);
 }
 
-skipIntro?.addEventListener("click", dismissIntro);
-enterSite?.addEventListener("click", dismissIntro);
-introTimer = window.setTimeout(dismissIntro, reducedMotion ? 100 : 1900);
+if (intro) {
+  skipIntro?.addEventListener("click", dismissIntro);
+  enterSite?.addEventListener("click", dismissIntro);
+  introTimer = window.setTimeout(dismissIntro, reducedMotion ? 100 : 2700);
+}
 
 function closeMobileMenu() {
   if (!mobileMenu || !mobileMenuToggle) return;
@@ -336,12 +347,16 @@ function renderBranchOverview() {
   const branch = activeBranch();
   branchPanel.classList.add("is-changing");
   branchName.textContent = branch.name;
+  branchMapLink.href = branch.map;
+  branchMapLink.setAttribute("aria-label", `Google Maps directions to ${branch.name}: ${branch.address}`);
+  branchDirectionsLink.href = branch.map;
+  branchDirectionsLink.setAttribute("aria-label", `Get directions to ${branch.name}`);
   branchAddress.textContent = branch.address;
-  branchMap.href = branch.map;
-  branchMap.setAttribute("aria-label", `Directions to ${branch.name}: ${branch.address}`);
-  branchZalo.href = branch.zalo;
-  branchZaloPhone.textContent = branch.zaloPhoneDisplay;
-  branchZalo.setAttribute("aria-label", `Contact ${branch.name} on Zalo at ${branch.zaloPhoneDisplay}`);
+  branchPhone.textContent = branch.zaloPhoneDisplay;
+  branchCallLink.href = branch.phoneHref;
+  branchCallLink.setAttribute("aria-label", `Call ${branch.name} at ${branch.zaloPhoneDisplay}`);
+  branchZaloLink.href = branch.zalo;
+  branchZaloLink.setAttribute("aria-label", `Open ${branch.name} on Zalo`);
   mascotZaloLink.href = branch.zalo;
   mascotZaloLink.setAttribute("aria-label", `Contact ${branch.name} on Zalo at ${branch.zaloPhoneDisplay}`);
   branchImage.src = branch.propertyPhoto.src;
@@ -444,6 +459,7 @@ function renderRoomDetails() {
 function renderRooms() {
   renderRoomArc();
   renderRoomDetails();
+  roomBookingButton.setAttribute("aria-label", `Ask about ${activeRoom().name} at ${activeBranch().name} on Zalo`);
   roomPrevious.disabled = selectedRoomIndex === 0;
   roomNext.disabled = selectedRoomIndex === activeBranch().rooms.length - 1;
   document.querySelectorAll("[data-branch-tab]").forEach((tab) => {
@@ -648,6 +664,33 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 
+const parallaxImages = new Set();
+
+function updateScrollEffects() {
+  const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollRange > 0 ? Math.min(1, window.scrollY / scrollRange) : 0;
+  scrollProgressValue?.style.setProperty("transform", `scaleX(${progress})`);
+
+  parallaxImages.forEach((image) => {
+    const bounds = image.getBoundingClientRect();
+    const distance = (bounds.top + bounds.height / 2 - window.innerHeight / 2) / window.innerHeight;
+    const offset = Math.max(-8, Math.min(8, -distance * 12));
+    image.style.setProperty("--parallax-y", `${offset.toFixed(2)}px`);
+  });
+}
+
+function scheduleScrollEffects() {
+  if (scrollUpdateFrame) return;
+  scrollUpdateFrame = window.requestAnimationFrame(() => {
+    scrollUpdateFrame = 0;
+    updateScrollEffects();
+  });
+}
+
+window.addEventListener("scroll", scheduleScrollEffects, { passive: true });
+window.addEventListener("resize", scheduleScrollEffects);
+updateScrollEffects();
+
 if ("IntersectionObserver" in window) {
   const navigationLinks = [...document.querySelectorAll(".main-nav a[href^='#'], .mobile-menu a[href^='#']")];
   const navigationTargets = ["home", "locations", "rooms", "gallery", "contact"]
@@ -659,10 +702,13 @@ if ("IntersectionObserver" in window) {
     const visibleTargets = [...targetVisibility.values()].filter((entry) => entry.isIntersecting);
     if (!visibleTargets.length) return;
     visibleTargets.sort((a, b) => {
-      const ratioDifference = b.intersectionRatio - a.intersectionRatio;
-      return ratioDifference || a.target.getBoundingClientRect().height - b.target.getBoundingClientRect().height;
+      const activeLine = window.innerHeight * 0.3;
+      const aDistance = Math.abs(a.target.getBoundingClientRect().top - activeLine);
+      const bDistance = Math.abs(b.target.getBoundingClientRect().top - activeLine);
+      return aDistance - bDistance;
     });
-    const activeHash = `#${visibleTargets[0].target.id}`;
+    const activeSectionId = visibleTargets[0].target.id;
+    const activeHash = `#${activeSectionId}`;
     navigationLinks.forEach((link) => {
       if (link.getAttribute("href") === activeHash) {
         link.setAttribute("aria-current", "location");
@@ -670,10 +716,43 @@ if ("IntersectionObserver" in window) {
         link.removeAttribute("aria-current");
       }
     });
-  }, { threshold: [0, 0.12, 0.3, 0.6] });
+    if (mascotWidget) {
+      const sectionChanged = mascotWidget.dataset.section !== activeSectionId;
+      mascotWidget.dataset.section = activeSectionId;
+      mascotWidget.classList.toggle("is-hero-hidden", activeSectionId === "home");
+      if (sectionChanged && activeSectionId !== "home") {
+        const sectionMoods = {
+          locations: "welcoming",
+          rooms: "curious",
+          gallery: "playful",
+          contact: "happy",
+        };
+        setMascotMood(sectionMoods[activeSectionId] ?? "happy");
+      }
+    }
+  }, { rootMargin: "-25% 0px -65% 0px", threshold: 0 });
   navigationTargets.forEach((target) => sectionObserver.observe(target));
 
   if (!reducedMotion) {
+    const parallaxObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const image = entry.target;
+        if (!(image instanceof HTMLImageElement)) return;
+        if (entry.isIntersecting) {
+          parallaxImages.add(image);
+          image.classList.add("is-parallax-visible");
+          scheduleScrollEffects();
+        } else {
+          parallaxImages.delete(image);
+          image.classList.remove("is-parallax-visible");
+          image.style.removeProperty("--parallax-y");
+        }
+      });
+    }, { rootMargin: "12% 0px 12% 0px" });
+    document.querySelectorAll(".branch-photo img, .branch-detail-photo img, .gallery-photo img").forEach((image) => {
+      parallaxObserver.observe(image);
+    });
+
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
@@ -682,19 +761,35 @@ if ("IntersectionObserver" in window) {
       });
     }, { threshold: 0.12 });
     const revealGroups = {
-      locations: [".branch-tabs", ".branch-art", ".branch-summary", ".room-discovery"],
-      gallery: [".gallery-heading", ".gallery-grid"],
-      contact: [".contact-heading", ".contact-social"],
+      home: [".hero-copy"],
+      locations: [
+        ".branch-tabs",
+        ".branch-photo",
+        ".branch-detail-photo",
+        ".branch-summary h2",
+        ".branch-contact-details",
+        ".room-discovery-heading",
+        ".room-visual",
+      ],
+      gallery: [".gallery-heading", ".gallery-photo-main", ".gallery-photo-window", ".gallery-photo-exterior"],
+      contact: [".contact-heading", ".contact-branch", ".social-link"],
     };
     document.querySelectorAll("[data-reveal]").forEach((section) => {
       section.classList.add("reveal");
-      (revealGroups[section.id] ?? []).forEach((selector, index) => {
-        const element = section.querySelector(selector);
-        if (!(element instanceof HTMLElement)) return;
-        element.classList.add("section-reveal-item");
-        element.style.transitionDelay = `${index * 90}ms`;
+      let itemIndex = 0;
+      (revealGroups[section.id] ?? []).forEach((selector) => {
+        section.querySelectorAll(selector).forEach((element) => {
+          if (!(element instanceof HTMLElement)) return;
+          element.classList.add("section-reveal-item");
+          element.style.transitionDelay = `${itemIndex * 90}ms`;
+          itemIndex += 1;
+        });
       });
-      revealObserver.observe(section);
+      if (section.id === "home" && intro && !intro.hidden) {
+        revealHeroAfterIntro = () => revealObserver.observe(section);
+      } else {
+        revealObserver.observe(section);
+      }
     });
   }
 }
