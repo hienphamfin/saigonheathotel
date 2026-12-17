@@ -6235,3 +6235,26 @@ main > section[id],
     transition: none !important;
   }
 }
+/* Fix: chữ tiêu đề bị cắt (italic + letter-spacing âm) */
+.reveal .heading-line {
+  clip-path: inset(-0.2em 100% -0.3em -0.2em);
+}
+
+.reveal.is-visible .heading-line {
+  clip-path: inset(-0.2em -0.5em -0.3em -0.2em);
+}
+
+/* Fix: caption bị góc bo cắt */
+.gallery-photo > .gallery-caption--safe {
+  top: 28px;
+  right: 22px;
+  bottom: auto;
+  left: 22px;
+}
+
+/* Hero: tối nhẹ phần dưới trái để chữ dễ đọc hơn trên đầu giường gỗ */
+.hero-slides::after {
+  background:
+    linear-gradient(90deg, rgba(28, 20, 16, 0.55), rgba(28, 20, 16, 0.08) 78%),
+    linear-gradient(0deg, rgba(28, 20, 16, 0.6), transparent 66%);
+}
