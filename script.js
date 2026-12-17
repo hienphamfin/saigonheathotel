@@ -16,10 +16,9 @@ const branches = {
         name: "VIP",
         description: "A spacious room with a lounge area and broad windows.",
         rates: [450000, 150000, 920000, 1280000],
-        photos: Array.from({ length: 18 }, (_, i) =>
+                photos: Array.from({ length: 18 }, (_, i) =>
           photo(`room-sghh1-vip-${i + 1}.jpg`, `Sai Gon Heat Hotel 1 VIP room, photograph ${i + 1}`),
-  ),
-},
+        ),
       },
       {
         name: "Deluxe",
